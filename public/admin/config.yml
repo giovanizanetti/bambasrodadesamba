@@ -59,6 +59,7 @@ collections:
       - name: title
         label: Title
         widget: string
+        hint: 'The name of the event, e.g. Terreiro dos Bambas. If it has none, just the city or the venue (e.g. Rotterdam), not "Roda de Samba in …".'
       - name: title_nl
         label: Title (Nederlands)
         widget: string
