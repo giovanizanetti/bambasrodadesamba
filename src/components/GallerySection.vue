@@ -11,6 +11,8 @@ import liveBar2 from '../assets/photos/live-bar-2.jpg'
 import band from '../assets/photos/band.jpg'
 import percusionist from '../assets/photos/percusionist.JPG'
 import crowdAmsterdam from '../assets/photos/roda-de-samba-crowd-amsterdam.jpg'
+import liveVenue from '../assets/photos/roda-live-venue.jpg'
+import barDaytime from '../assets/photos/roda-bar-daytime.jpg'
 import { useI18n } from '../i18n'
 
 const { t } = useI18n()
@@ -20,14 +22,19 @@ const tiles = [
   // Portrait photo in a landscape tile: keep the band in the middle of the crowd in view.
   { src: crowdAmsterdam, cls: 'wide tall', caption: '', altCtx: 'live roda de samba surrounded by a packed crowd', pos: 'center 62%' },
   { src: wagnerMoura2, cls: 'wide tall', caption: 'Julia Bernat', altCtx: 'with Bambas Roda de Samba' },
+  // Portrait photo in a landscape tile: keep the roda, not the ceiling, in view.
+  { src: liveVenue, cls: 'wide tall', caption: '', altCtx: 'live roda de samba in the middle of a music venue', pos: 'center 70%' },
   { src: overhead1, cls: 'wide', caption: 'Roda de Samba', altCtx: 'live performance' },
   { src: pandeiro, cls: '', caption: 'Nagô', altCtx: 'playing pandeiro' },
   { src: guitarist, cls: 'tall', caption: 'Henk Oito Cordas', altCtx: 'playing guitar' },
   { src: singer, cls: '', caption: 'Giovani Zanetti', altCtx: 'singing and playing cavaquinho' },
   { src: band, cls: 'wide', caption: '', altCtx: 'samba band' },
+  // Last two rows: big daytime photo on the left; Alex and the overhead shot above the
+  // wide bar shot on the right, so the grid ends without gaps.
+  { src: barDaytime, cls: 'wide tall', caption: '', altCtx: 'daytime roda de samba in a bar', pos: 'center 60%' },
   { src: percusionist, cls: '', caption: 'Alex Leleo', altCtx: 'on percussion' },
-  { src: liveBar2, cls: 'wide', caption: '', altCtx: 'live in the bar' },
   { src: overhead3, cls: '', caption: '', altCtx: 'live samba' },
+  { src: liveBar2, cls: 'wide', caption: '', altCtx: 'live in the bar' },
 ]
 
 const altOf = (tile) =>
