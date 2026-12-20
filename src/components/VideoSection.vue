@@ -7,13 +7,14 @@ import { useI18n } from '../i18n'
 const { t } = useI18n()
 
 const videos = [
+  { src: '/video/live-samba-crowd.mp4', poster: '/video/live-samba-crowd-poster.jpg', captionKey: '', landscape: true },
   { src: '/video/live-roda-logo-reel.mp4', poster: '/video/live-roda-logo-reel-poster.jpg', captionKey: '' },
   { src: '/video/live-roda-november-2026.mp4', poster: '/video/live-roda-november-2026-poster.jpg', captionKey: '' },
   { src: '/video/brazilian-elections-party-2026.mp4', poster: '/video/brazilian-elections-party-2026-poster.jpg', captionKey: 'video.electionsCaption' },
   { src: '/video/wagner-moura-birthday.mp4', poster: birthdayPoster, captionKey: 'video.birthdayCaption' },
   { src: '/video/institucional.mp4', poster, captionKey: '' },
   { src: '/video/toekomstmuziek-amsterdam.mp4', poster: '/video/toekomstmuziek-amsterdam-poster.jpg', captionKey: 'video.toekomstmuziekCaption' },
-  { src: '/video/live-samba-crowd.mp4', poster: '/video/live-samba-crowd-poster.jpg', captionKey: '', landscape: true },
+  { src: '/video/live-roda-sunday-november-2026.mp4', poster: '/video/live-roda-sunday-november-2026-poster.jpg', captionKey: '', landscape: true },
 ]
 
 const youtube = {
@@ -46,6 +47,25 @@ const start = (i) => {
         <div class="sec-tag">{{ t('video.tag') }}</div>
         <h2>{{ t('video.heading') }}</h2>
       </div>
+      <div class="video-stage">
+        <figure v-for="(vid, i) in videos" :key="i" class="video-item" :class="{ landscape: vid.landscape }">
+          <div class="video-player" :class="{ playing: playing[i] }" @click="start(i)">
+            <img class="poster" :src="vid.poster" :alt="vid.captionKey ? `Bambas Roda de Samba — ${t(vid.captionKey)}` : t('video.posterAlt')" />
+            <video
+              :ref="el => setVideoRef(el, i)"
+              preload="none"
+              playsinline
+              controls
+              controlsList="nofullscreen noplaybackrate nodownload"
+              disablePictureInPicture
+              @dblclick.prevent
+              :poster="vid.poster"
+            ></video>
+            <div class="play" aria-label="Play video"></div>
+          </div>
+          <figcaption v-if="vid.captionKey" class="video-caption">{{ t(vid.captionKey) }}</figcaption>
+        </figure>
+      </div>
       <figure class="yt-item">
         <div
           class="yt-frame"
@@ -71,32 +91,13 @@ const start = (i) => {
         </div>
         <figcaption class="video-caption">{{ youtube.caption }}</figcaption>
       </figure>
-      <div class="video-stage">
-        <figure v-for="(vid, i) in videos" :key="i" class="video-item" :class="{ landscape: vid.landscape }">
-          <div class="video-player" :class="{ playing: playing[i] }" @click="start(i)">
-            <img class="poster" :src="vid.poster" :alt="vid.captionKey ? `Bambas Roda de Samba — ${t(vid.captionKey)}` : t('video.posterAlt')" />
-            <video
-              :ref="el => setVideoRef(el, i)"
-              preload="none"
-              playsinline
-              controls
-              controlsList="nofullscreen noplaybackrate nodownload"
-              disablePictureInPicture
-              @dblclick.prevent
-              :poster="vid.poster"
-            ></video>
-            <div class="play" aria-label="Play video"></div>
-          </div>
-          <figcaption v-if="vid.captionKey" class="video-caption">{{ t(vid.captionKey) }}</figcaption>
-        </figure>
-      </div>
     </div>
   </section>
 </template>
 
 <style scoped>
 #videos { background: var(--ink); padding-top: 48px; }
-.yt-item { margin: 0 0 40px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.yt-item { margin: 40px 0 0; display: flex; flex-direction: column; align-items: center; gap: 14px; }
 .yt-frame {
   position: relative; width: min(860px, 92vw); aspect-ratio: 16/9;
   border-radius: 18px; overflow: hidden; background: #000; cursor: pointer;
