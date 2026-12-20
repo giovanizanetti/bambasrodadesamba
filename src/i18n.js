@@ -89,6 +89,7 @@ const messages = {
       links: { about: 'About', videos: 'Videos', gallery: 'Photos', shows: 'Shows', rotterdam: 'Samba in Rotterdam', book: 'Book us' },
       rights: '© 2026 Bambas Roda de Samba · All rights reserved',
       pressKit: 'Press kit (PDF)',
+      review: 'Leave us a review on Google',
     },
     rotterdam: {
       h1: 'Roda de samba in Rotterdam',
@@ -185,6 +186,7 @@ const messages = {
       links: { about: 'Over ons', videos: "Video's", gallery: "Foto's", shows: 'Shows', rotterdam: 'Samba in Rotterdam', book: 'Boek ons' },
       rights: '© 2026 Bambas Roda de Samba · Alle rechten voorbehouden',
       pressKit: 'Perskit (PDF)',
+      review: 'Laat een review achter op Google',
     },
     rotterdam: {
       h1: 'Roda de samba in Rotterdam',
@@ -281,6 +283,7 @@ const messages = {
       links: { about: 'Sobre', videos: 'Vídeos', gallery: 'Fotos', shows: 'Shows', rotterdam: 'Samba em Rotterdam', book: 'Contrate-nos' },
       rights: '© 2026 Bambas Roda de Samba · Todos os direitos reservados',
       pressKit: 'Press kit (PDF)',
+      review: 'Deixe sua avaliação no Google',
     },
     rotterdam: {
       h1: 'Roda de samba em Rotterdam',

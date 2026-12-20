@@ -19,6 +19,7 @@ const IG_HANDLE = '@bambasrodadesamba'
 const IG_URL = 'https://www.instagram.com/bambasrodadesamba/'
 const EMAIL = 'info@bambasrodadesamba.com'
 const PRESS_KIT = '/press-kit.pdf'
+const REVIEW_URL = 'https://g.page/r/CftUtj4YKFnPEBM/review'
 </script>
 
 <template>
@@ -63,6 +64,14 @@ const PRESS_KIT = '/press-kit.pdf'
               </svg>
             </span>
             {{ t('footer.pressKit') }}
+          </a>
+          <a class="foot-contact" :href="REVIEW_URL" target="_blank" rel="noopener">
+            <span class="foot-ic">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z" />
+              </svg>
+            </span>
+            {{ t('footer.review') }}
           </a>
         </div>
       </div>
