@@ -109,7 +109,91 @@ writeFileSync(
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  ${sitemapUrls.join('\n  ')}\n</urlset>\n`,
 )
 
-console.log(`Share pages: ${shows.length} show pages, /friday (${nextFriday?.slug ?? 'no date yet'}), ${Object.keys(pictures).length} preview pictures.`)
+// The home page and /shows/ carry the upcoming shows as event data too, so
+// search engines and AI assistants find the dates there. Cancelled ones stay
+// in, marked as cancelled, so a listing elsewhere can be corrected.
+const upcomingEvents = shows
+  .filter((show) => show.date >= today)
+  .sort((a, b) => a.date.localeCompare(b.date))
+  .map(eventData)
+for (const file of [`${DIST}/index.html`, showsPage]) {
+  writeFileSync(file, withStructuredData(readFileSync(file, 'utf8'), upcomingEvents))
+}
+
+const prerendered = await prerenderPages()
+
+console.log(`Share pages: ${shows.length} show pages, /friday (${nextFriday?.slug ?? 'no date yet'}), ${Object.keys(pictures).length} preview pictures, ${prerendered} pages with their text in the HTML.`)
+
+// AI assistants (ChatGPT, Claude, Perplexity, Gemini) and most search engines
+// other than Google read a page's HTML without running its JavaScript. Without
+// this they would see an empty <div id="app">. So each page is opened once in
+// headless Chrome and what it shows is saved into the page's own HTML. In the
+// browser, Vue then mounts over it and the page works as before.
+// Past Friday rodas are left out: their pages send visitors on to /friday/.
+async function prerenderPages() {
+  const chrome = findChrome()
+  if (!chrome) {
+    console.warn('Share pages: Chrome not found, pages are left without their text in the HTML.')
+    return 0
+  }
+  const paths = [
+    '/',
+    '/shows/',
+    '/friday/',
+    '/rotterdam/',
+    ...shows.filter((show) => !(show.friday && show.date < today)).map((show) => `/shows/${show.slug}/`),
+  ]
+  const server = await preview({ preview: { port: PORT, strictPort: true }, logLevel: 'warn' })
+  let count = 0
+  try {
+    for (const path of paths) {
+      const { stdout } = await promisify(execFile)(
+        chrome,
+        ['--headless=new', '--no-sandbox', '--disable-gpu', '--lang=en-US', '--virtual-time-budget=5000', '--dump-dom', `http://localhost:${PORT}${encodeURI(path)}`],
+        { maxBuffer: 20 * 1024 * 1024, env: { ...process.env, LANG: 'en_US.UTF-8' } },
+      )
+      const app = appContent(stdout)
+      if (!app) {
+        console.warn(`Share pages: nothing rendered for ${path}, left as is.`)
+        continue
+      }
+      const file = `${DIST}${path}index.html`
+      const html = readFileSync(file, 'utf8')
+      writeFileSync(file, html.replace('<div id="app"></div>', () => `<div id="app">${app}</div>`))
+      count++
+    }
+  } finally {
+    await server.close()
+  }
+  return count
+}
+
+// What Vue rendered inside <div id="app">, without scripts or embedded ticket
+// shops: only the text, pictures and links a reader would see.
+function appContent(dom) {
+  const start = dom.indexOf('<div id="app"')
+  if (start < 0) return ''
+  const open = dom.indexOf('>', start) + 1
+  // The </div> that closes it: count the divs opened and closed after it.
+  const tags = /<div\b|<\/div>/g
+  tags.lastIndex = open
+  let depth = 1
+  let end = -1
+  for (let match; (match = tags.exec(dom)); ) {
+    depth += match[0] === '</div>' ? -1 : 1
+    if (depth === 0) {
+      end = match.index
+      break
+    }
+  }
+  if (end < 0) return ''
+  return dom
+    .slice(open, end)
+    .replace(/<script\b[\s\S]*?<\/script>/gi, '')
+    .replace(/<iframe\b[\s\S]*?<\/iframe>/gi, '')
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .trim()
+}
 
 // Screenshots of the preview cards, served from the built site.
 // Without Chrome (e.g. on a machine that doesn't have it) the pages use the logo.
