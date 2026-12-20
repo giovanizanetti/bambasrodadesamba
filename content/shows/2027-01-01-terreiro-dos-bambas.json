@@ -15,7 +15,7 @@
   "address": "Surinameplein 33, 1058 GM",
   "city": "Amsterdam",
   "free": false,
-  "cancelled": false,
+  "cancelled": true,
   "friday": true,
   "eventUrl": "",
   "ticketUrl": "https://bambas-roda-de-samba.weticket.io/friday-2027-01-01/shop",
