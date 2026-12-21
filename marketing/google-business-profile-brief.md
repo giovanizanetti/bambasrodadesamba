@@ -5,7 +5,7 @@ The profile is open in the browser, logged in to the account that manages it.
 
 ## Goal
 
-Bambas Roda de Samba is a Brazilian roda de samba (traditional samba, samba de raiz) from the Amsterdam area.
+Bambas Roda de Samba is a Brazilian roda de samba (traditional samba, samba de raiz, roots samba) from the Amsterdam area.
 People searching on Google, Google Maps and AI assistants for "roda de samba Amsterdam", "samba Rotterdam",
 "Brazilian band Amsterdam" etc. should find Bambas. The profile's address is in Purmerend; the band travels
 to its audience, so the profile should be a **service area business** covering Amsterdam, Rotterdam and the
@@ -30,7 +30,7 @@ cities around them, and its details should match the website exactly.
 
 3. **Description** (max 750 characters), paste exactly:
 
-   > Bambas Roda de Samba is a Brazilian roda de samba from the Amsterdam area. We play traditional Brazilian samba (samba de raiz) the way it is played in Brazil: musicians around a table with cavaquinho, guitar, percussion and voices, and the crowd singing and dancing close around us. No stage, no distance.
+   > Bambas Roda de Samba is a Brazilian roda de samba from the Amsterdam area. We play traditional Brazilian samba, samba de raiz (roots samba), the way it is played in Brazil: musicians around a table with cavaquinho, guitar, percussion and voices, and the crowd singing and dancing close around us. No stage, no distance.
    >
    > We play public rodas in Amsterdam and Rotterdam, and we are booked for weddings, birthdays, company parties, festivals and cultural events across the Netherlands. We speak Portuguese, English and Dutch.
    >
